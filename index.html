@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Urban Climate Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>🌍 Urban Climate Dashboard</h1>
+
+<div class="search">
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getData()">Fetch Weather</button>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>🌡️ Current Temp</h3>
+        <p id="current">-- °C</p>
+        <small>Feels like <span id="feels">--</span> °C</small>
+    </div>
+
+    <div class="card">
+        <h3>🔮 Predicted (3h)</h3>
+        <p id="pred3">-- °C</p>
+    </div>
+
+    <div class="card">
+        <h3>⏳ Predicted (6h)</h3>
+        <p id="pred6">-- °C</p>
+    </div>
+
+    <div class="card">
+        <h3>🔥 Min / Max</h3>
+        <p><span id="min">--</span>° / <span id="max">--</span>°</p>
+    </div>
+
+    <div class="card">
+        <h3>🌫️ Air Quality</h3>
+        <p id="aqi">--</p>
+    </div>
+</div>
+
+<div class="chart-card">
+    <h3>📊 Temperature Trend (Next 24 Hours)</h3>
+    <canvas id="tempChart"></canvas>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
